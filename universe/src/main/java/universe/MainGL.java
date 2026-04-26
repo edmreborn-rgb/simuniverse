@@ -159,14 +159,14 @@ public class MainGL {
             }
         });
 
-        // Generate the universe for the first time
+        
         generateUniverse();
     }
 
-    // Restart Sequence Logic
+    
     private void handleRestart() {
 
-        int tempSpeed = speedIndex; //Time ko roko
+        int tempSpeed = speedIndex; 
         speedIndex = 0;
         updateWindowTitle();
 
@@ -186,7 +186,7 @@ public class MainGL {
         updateWindowTitle();
     }
 
-    //Extracted Universe Generation
+    
     private void generateUniverse() {
         solarSystem.getBodies().clear(); 
         
@@ -225,7 +225,7 @@ public class MainGL {
         double zoomMultiplier = 150.0 / zoom;
         String zoomStr = String.format(" | Zoom: %.1fx", zoomMultiplier);
         
-        // Added the Restart control to the display
+        
         glfwSetWindowTitle(window, "Galaxy Sim 3D - Time: " + status + lines + trailsStatus + zoomStr + " | Restart (R)");
     }
 

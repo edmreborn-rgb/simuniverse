@@ -51,7 +51,7 @@ public class SolarSystem {
     }
 
     private void handleCollisions() {
-        // OPTIMIZED: In-place merging. Modifies existing objects instead of creating new ones.
+        
         for (int i = 0; i < bodies.size(); i++) {
             Body a = bodies.get(i);
 
@@ -65,25 +65,25 @@ public class SolarSystem {
                 
                 double minDistance = a.radius + b.radius;
 
-                // Fast distance check without Math.sqrt
+                
                 if (distSq < minDistance * minDistance) {
                     double m = a.mass + b.mass;
                     
-                    // Conservation of momentum applied directly to Body A
+                    
                     a.velocity.multiplyLocal(a.mass);
                     a.velocity.addLocal(b.velocity.x * b.mass, b.velocity.y * b.mass, b.velocity.z * b.mass);
                     a.velocity.multiplyLocal(1.0 / m);
 
-                    // Center of mass applied directly to Body A
+                    
                     a.position.multiplyLocal(a.mass);
                     a.position.addLocal(b.position.x * b.mass, b.position.y * b.mass, b.position.z * b.mass);
                     a.position.multiplyLocal(1.0 / m);
 
-                    // Combine volume
+                    
                     a.radius = Math.cbrt(Math.pow(a.radius, 3) + Math.pow(b.radius, 3));
                     a.mass = m;
 
-                    // Remove Body B from the simulation
+                    
                     bodies.remove(j);
                     j--; // Adjust index removed an element
                 }

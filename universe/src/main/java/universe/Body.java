@@ -8,7 +8,7 @@ public class Body {
     public Vector3 acceleration; 
 
     // Trail System
-    public static final int MAX_TRAIL = 200; // Length of the trail
+    public static final int MAX_TRAIL = 200; 
     public Vector3[] trail;
     public int trailHead = 0;
     public int trailCount = 0;
@@ -27,10 +27,10 @@ public class Body {
         }
     }
 
-    // Records the current position into the circular buffer
+    
     public void recordTrail() {
         trail[trailHead].set(position.x, position.y, position.z);
-        trailHead = (trailHead + 1) % MAX_TRAIL; // Wrap around to the start if full
+        trailHead = (trailHead + 1) % MAX_TRAIL; 
         if (trailCount < MAX_TRAIL) trailCount++;
     }
 }
